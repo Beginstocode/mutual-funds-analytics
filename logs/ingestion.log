@@ -1,0 +1,72 @@
+2026-06-04 10:53:26 | INFO | ============================================================
+2026-06-04 10:53:26 | INFO | MF ANALYTICS — DATA INGESTION PIPELINE
+2026-06-04 10:53:26 | INFO | Started: 2026-06-04 10:53:26
+2026-06-04 10:53:26 | INFO | ============================================================
+2026-06-04 10:53:26 | INFO | 
+--- Phase 1: Load and Clean ---
+2026-06-04 10:53:26 | INFO |   Loaded 01_fund_master.csv                            ->     40 rows x 15 cols
+2026-06-04 10:53:26 | INFO |   [fund_master] Clean done -> 40 rows
+2026-06-04 10:53:26 | INFO |   [fund_master] Saved -> data\cleaned\fund_master.csv
+2026-06-04 10:53:26 | INFO |   Loaded 02_nav_history.csv                            ->  46000 rows x 3 cols
+2026-06-04 10:53:26 | INFO |   [nav_history] Clean done -> 46000 rows
+2026-06-04 10:53:26 | INFO |   [nav_history] Saved -> data\cleaned\nav_history.csv
+2026-06-04 10:53:26 | INFO |   Loaded 03_aum_by_fund_house.csv                      ->     90 rows x 5 cols
+2026-06-04 10:53:26 | INFO |   [aum_by_fund_house] Clean done -> 90 rows
+2026-06-04 10:53:26 | INFO |   [aum_by_fund_house] Saved -> data\cleaned\aum_by_fund_house.csv
+2026-06-04 10:53:26 | INFO |   Loaded 04_monthly_sip_inflows.csv                    ->     48 rows x 6 cols
+2026-06-04 10:53:26 | INFO |   [monthly_sip_inflows] 12 NULLs in yoy_growth_pct — expected (no prior-year base for 2022)
+2026-06-04 10:53:26 | INFO |   [monthly_sip_inflows] Clean done -> 48 rows
+2026-06-04 10:53:26 | INFO |   [monthly_sip_inflows] Saved -> data\cleaned\monthly_sip_inflows.csv
+2026-06-04 10:53:26 | INFO |   Loaded 05_category_inflows.csv                       ->    144 rows x 3 cols
+2026-06-04 10:53:26 | INFO |   [category_inflows] Clean done -> 144 rows
+2026-06-04 10:53:26 | INFO |   [category_inflows] Saved -> data\cleaned\category_inflows.csv
+2026-06-04 10:53:26 | INFO |   Loaded 06_industry_folio_count.csv                   ->     21 rows x 6 cols
+2026-06-04 10:53:26 | INFO |   [industry_folio_count] Clean done -> 21 rows
+2026-06-04 10:53:26 | INFO |   [industry_folio_count] Saved -> data\cleaned\industry_folio_count.csv
+2026-06-04 10:53:27 | INFO |   Loaded 07_scheme_performance.csv                     ->     40 rows x 19 cols
+2026-06-04 10:53:27 | INFO |   [scheme_performance] Clean done -> 40 rows
+2026-06-04 10:53:27 | INFO |   [scheme_performance] Saved -> data\cleaned\scheme_performance.csv
+2026-06-04 10:53:27 | INFO |   Loaded 08_investor_transactions.csv                  ->  32778 rows x 13 cols
+2026-06-04 10:53:27 | INFO |   [investor_transactions] Clean done -> 32778 rows
+2026-06-04 10:53:27 | INFO |   [investor_transactions] Saved -> data\cleaned\investor_transactions.csv
+2026-06-04 10:53:27 | INFO |   Loaded 09_portfolio_holdings.csv                     ->    322 rows x 8 cols
+2026-06-04 10:53:27 | INFO |   [portfolio_holdings] Clean done -> 322 rows
+2026-06-04 10:53:27 | INFO |   [portfolio_holdings] Saved -> data\cleaned\portfolio_holdings.csv
+2026-06-04 10:53:27 | INFO |   Loaded 10_benchmark_indices.csv                      ->   8050 rows x 3 cols
+2026-06-04 10:53:27 | INFO |   [benchmark_indices] Clean done -> 8050 rows
+2026-06-04 10:53:27 | INFO |   [benchmark_indices] Saved -> data\cleaned\benchmark_indices.csv
+2026-06-04 10:53:27 | INFO | 
+10 / 10 files loaded successfully.
+2026-06-04 10:53:27 | INFO | 
+--- Phase 2: Load into SQLite ---
+2026-06-04 10:53:27 | INFO | Database: C:\Users\vishw\OneDrive\Desktop\mutual funds\data\mf_analytics.db
+2026-06-04 10:53:27 | INFO | All tables created (or already exist).
+2026-06-04 10:53:27 | INFO |   [fund_master] Inserted 40 rows
+2026-06-04 10:53:27 | INFO |   [nav_history] Inserted 46000 rows
+2026-06-04 10:53:27 | INFO |   [aum_by_fund_house] Inserted 90 rows
+2026-06-04 10:53:27 | INFO |   [monthly_sip_inflows] Inserted 48 rows
+2026-06-04 10:53:27 | INFO |   [category_inflows] Inserted 144 rows
+2026-06-04 10:53:27 | INFO |   [industry_folio_count] Inserted 21 rows
+2026-06-04 10:53:28 | INFO |   [scheme_performance] Inserted 40 rows
+2026-06-04 10:53:28 | ERROR |   [investor_transactions] Insert failed — too many SQL variables
+2026-06-04 10:53:28 | INFO |   [portfolio_holdings] Inserted 322 rows
+2026-06-04 10:53:28 | INFO |   [benchmark_indices] Inserted 8050 rows
+2026-06-04 10:53:28 | INFO | 
+--- Verification ---
+2026-06-04 10:53:28 | INFO |   fund_master                     expected=    40  actual=    40  [OK]
+2026-06-04 10:53:28 | INFO |   nav_history                     expected= 46000  actual= 46000  [OK]
+2026-06-04 10:53:28 | INFO |   aum_by_fund_house               expected=    90  actual=    90  [OK]
+2026-06-04 10:53:28 | INFO |   monthly_sip_inflows             expected=    48  actual=    48  [OK]
+2026-06-04 10:53:28 | INFO |   category_inflows                expected=   144  actual=   144  [OK]
+2026-06-04 10:53:28 | INFO |   industry_folio_count            expected=    21  actual=    21  [OK]
+2026-06-04 10:53:28 | INFO |   scheme_performance              expected=    40  actual=    40  [OK]
+2026-06-04 10:53:28 | INFO |   investor_transactions           expected= 32778  actual=     0  [MISMATCH]
+2026-06-04 10:53:28 | INFO |   portfolio_holdings              expected=   322  actual=   322  [OK]
+2026-06-04 10:53:28 | INFO |   benchmark_indices               expected=  8050  actual=  8050  [OK]
+2026-06-04 10:53:28 | INFO | 
+--- Summary ---
+2026-06-04 10:53:28 | INFO |   Tables  : 10 loaded
+2026-06-04 10:53:28 | INFO |   Rows    : 54755 total
+2026-06-04 10:53:28 | INFO |   Time    : 1.6 seconds
+2026-06-04 10:53:28 | INFO |   Status  : COMPLETED WITH WARNINGS
+2026-06-04 10:53:28 | INFO | ============================================================
